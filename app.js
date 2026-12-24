@@ -317,6 +317,8 @@
   $('confirm-reset').addEventListener('click',()=>{progress={};save();updateNodeControls();refreshNodeVisuals();$('reset-review').hidden=true;toast('学习进度已清空');});
   $('motion-toggle').checked=reduceMotion;document.body.classList.toggle('reduced-motion',reduceMotion);
   $('motion-toggle').addEventListener('change',()=>{reduceMotion=$('motion-toggle').checked;document.body.classList.toggle('reduced-motion',reduceMotion);save();});
+  const requestedNode=new URLSearchParams(location.search).get('node');
+  if(nodes.has(requestedNode)){selected=requestedNode;subject=nodes.get(selected).subject;}
   renderNavigation();buildGraph();selectNode(selected);save();
   window.APP_TEST={select:id=>selectNode(id,{focus:false}),snapshot:()=>({selected,subject,progress:{...progress},player:{index:player.index,time:player.time,total:player.total,playing:player.playing},view:{...view},tab:currentTab}),seek:time=>{player.time=clamp(time,0,player.total);renderPlayer();},pause:pausePlayer,data};
   document.documentElement.dataset.ready='true';

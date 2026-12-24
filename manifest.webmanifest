@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "知识星图 · 考研天赋树",
+  "name": "知识星图 · 考点、错题与英语",
   "short_name": "知识星图",
-  "description": "数学二与传热学的107个知识天赋点、原创例题、静音动态板书。",
+  "description": "考研知识天赋树、个人错题复盘和英语词汇记忆工作台。",
   "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",
@@ -27,6 +27,16 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "错题复盘",
+      "url": "study.html?app=review"
+    },
+    {
+      "name": "英语记忆",
+      "url": "study.html?app=english"
     }
   ]
 }

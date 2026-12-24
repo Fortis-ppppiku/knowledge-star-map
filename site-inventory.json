@@ -1,12 +1,17 @@
 {
-  "version": "e8a48b542ccdfef1",
+  "version": "a78b976f49c42e6e",
   "precache": [
     "./",
     "app.js",
     "data.js",
+    "english-data.js",
     "index.html",
     "manifest.webmanifest",
     "pwa.js",
+    "study-pwa.js",
+    "study.css",
+    "study.html",
+    "study.js",
     "styles.css",
     "icons/apple-touch-icon.png",
     "icons/icon-192.png",
@@ -45,19 +50,23 @@
     },
     {
       "path": "app.js",
-      "size": 33641
+      "size": 34130
     },
     {
       "path": "data.js",
       "size": 133710
     },
     {
+      "path": "english-data.js",
+      "size": 48107
+    },
+    {
       "path": "index.html",
-      "size": 15938
+      "size": 16138
     },
     {
       "path": "manifest.webmanifest",
-      "size": 773
+      "size": 965
     },
     {
       "path": "pwa.js",
@@ -65,15 +74,35 @@
     },
     {
       "path": "README.md",
-      "size": 1501
+      "size": 2622
+    },
+    {
+      "path": "site-inventory.json",
+      "size": 5041
+    },
+    {
+      "path": "study-pwa.js",
+      "size": 857
+    },
+    {
+      "path": "study.css",
+      "size": 22510
+    },
+    {
+      "path": "study.html",
+      "size": 7032
+    },
+    {
+      "path": "study.js",
+      "size": 58564
     },
     {
       "path": "styles.css",
-      "size": 33125
+      "size": 33785
     },
     {
       "path": "sw.js",
-      "size": 2664
+      "size": 2738
     },
     {
       "path": "icons/apple-touch-icon.png",

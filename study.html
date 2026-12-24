@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1220"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="学习工作台">
+<title>学习工作台 · 错题复盘与英语记忆</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="vendor/katex.min.css"><link rel="stylesheet" href="study.css">
+</head>
+<body>
+<header class="top"><a href="index.html" class="brand"><span class="brand-icon">✧</span><span><b>知识星图</b><small>STUDY OPERATING SYSTEM</small></span></a>
+<nav class="app-switch" aria-label="选择学习模块"><button data-app="review" class="active">错题复盘</button><button data-app="english">英语记忆</button></nav>
+<div class="top-actions"><span id="storage-status"><i></i>本机存储</span><button id="backup-open" class="icon" aria-label="备份与设置">⚙</button></div></header>
+<div id="storage-alert" class="storage-alert" role="alert" hidden><span id="storage-alert-message"></span><button id="storage-export" class="secondary">导出本页备份</button></div>
+<div class="shell">
+<aside class="side">
+ <div class="side-intro"><div class="eyebrow" id="side-eyebrow">REFLECT · RECALL · REBUILD</div><h1 id="side-title">把错误<br>变成下一步</h1><p id="side-subtitle">找到原因，独立重做，留下进步的证据。</p></div>
+ <nav id="module-nav" class="module-nav" aria-label="模块页面"></nav>
+ <div class="side-foot"><a href="index.html">↗ 返回知识天赋树</a><p>2028 考研计划<br>数据只保存在当前设备</p><button id="backup-shortcut" class="text-button">导出学习备份</button></div>
+</aside>
+<main id="main" tabindex="-1"><div class="loading"><span class="orb"></span><p>正在打开你的学习空间…</p></div></main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="record-dialog" class="wide-dialog">
+ <header class="dialog-head"><div><div class="eyebrow">CAPTURE A LEARNING MOMENT</div><h2 id="record-heading">记录一道错题</h2></div><button class="icon" id="record-close" aria-label="关闭">×</button></header>
+ <form id="record-form">
+  <input type="hidden" id="record-id">
+  <div class="form-grid"><label>题目名称 <span>*</span><input id="record-title" required maxlength="100" placeholder="例如：泰勒展开，忽略了三阶项"></label><label>科目<select id="record-subject"><option value="math">数学二</option><option value="heat">传热学</option><option value="english">英语二</option><option value="other">其他</option></select></label>
+  <label>关联考点<input id="record-node" list="node-options" placeholder="输入编号或选择考点"><datalist id="node-options"></datalist></label><label>来源<input id="record-source" maxlength="160" placeholder="教材页码 / 自备真题年份 / 练习名称"></label></div>
+  <label>题目文字<textarea id="record-question" rows="4" maxlength="12000" placeholder="粘贴题干；也可以只上传题目照片。"></textarea></label>
+  <div class="upload"><label for="record-images" class="secondary">＋ 添加题目照片<input id="record-images" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden></label><small>最多3张，每张4 MB；保存在本机，不上传。</small></div><div id="image-previews" class="image-previews"></div>
+  <div class="form-grid"><label>我当时怎么想<textarea id="record-attempt" rows="4" maxlength="12000" placeholder="保留出错的那一步，而不只写“粗心”。"></textarea></label><label>正确思路 / 答案<textarea id="record-solution" rows="4" maxlength="16000" placeholder="用自己的话说明方法、条件和关键步骤。"></textarea></label></div>
+  <fieldset><legend>这次卡在哪里？可多选</legend><div id="cause-options" class="cause-options"></div></fieldset>
+  <label>下一次我会怎样做<input id="record-action" maxlength="300" placeholder="例如：先判断分子抵消到几阶，再决定展开阶数。"></label>
+  <footer class="form-footer"><p>保存后加入待复做队列。建议先独立尝试，再查看答案。</p><button type="button" id="record-cancel" class="secondary">取消</button><button type="submit" class="primary">保存错题</button></footer>
+ </form>
+</dialog>
+<dialog id="settings-dialog"><header class="dialog-head"><div><div class="eyebrow">YOUR DATA, YOUR DEVICE</div><h2>备份与数据</h2></div><button class="icon" id="settings-close" aria-label="关闭">×</button></header><div class="dialog-body">
+ <p>错题、照片、复习记录和英语草稿保存在当前浏览器的 IndexedDB。电脑与 iPad 不会自动同步。定期导出备份，可在另一台设备导入。</p>
+ <div class="settings-stats" id="settings-stats"></div>
+ <div class="button-row"><button class="primary" id="export-all">导出全部备份</button><button class="secondary" id="import-open">导入备份</button><input id="import-file" type="file" accept=".json,application/json" hidden></div>
+ <div id="import-preview" class="notice" hidden><p id="import-text"></p><div class="button-row"><button id="import-confirm" class="primary">确认替换当前数据</button><button id="import-cancel" class="secondary">取消</button></div></div>
+ <hr><h3>数据保存</h3><p id="persistent-status">正在检查持久存储…</p><button id="persist-request" class="secondary">申请保留本机数据</button><p id="offline-state">离线资源准备中，首次打开请保持联网。</p>
+ <hr><h3>复习安排</h3><p>“忘了”回到短间隔；“模糊”保持较短间隔；“记住了 / 独立完成”逐步延长。它是可调整的学习安排，不是记忆能力测量，也不保证不会遗忘。截止日期按本机日历计算。</p>
+ <p>词汇卡先回忆再翻面。示范词表包含90词，不代表完整考纲；可从词汇库导入你自己的词表。</p>
+ <hr><h3>网站与隐私</h3><p>发布到 GitHub 的只是程序与原创示范题。你的错题、照片、词表和草稿不会写入公开仓库。不包含自动AI批改、云同步、语音或真人视频。</p>
+ <p class="muted">工作台 v1.0 · 与天赋树使用独立存储 · 删除浏览器数据可能丢失进度。</p>
+ </div></dialog>
+<dialog id="confirm-dialog"><header class="dialog-head"><h2 id="confirm-title">确认操作</h2></header><div class="dialog-body"><p id="confirm-text"></p><div class="button-row"><button id="confirm-yes" class="danger">确认</button><button id="confirm-no" class="secondary">取消</button></div></div></dialog>
+<script src="vendor/katex.min.js"></script><script src="vendor/auto-render.min.js"></script>
+<script src="data.js"></script><script src="english-data.js"></script><script src="study.js"></script><script src="study-pwa.js"></script>
+</body></html>
