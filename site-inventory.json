@@ -1,0 +1,195 @@
+{
+  "version": "e8a48b542ccdfef1",
+  "precache": [
+    "./",
+    "app.js",
+    "data.js",
+    "index.html",
+    "manifest.webmanifest",
+    "pwa.js",
+    "styles.css",
+    "icons/apple-touch-icon.png",
+    "icons/icon-192.png",
+    "icons/icon-512.png",
+    "icons/icon-maskable.png",
+    "icons/icon.svg",
+    "vendor/auto-render.min.js",
+    "vendor/KaTeX-LICENSE.txt",
+    "vendor/katex.min.css",
+    "vendor/katex.min.js",
+    "vendor/fonts/KaTeX_AMS-Regular.woff2",
+    "vendor/fonts/KaTeX_Caligraphic-Bold.woff2",
+    "vendor/fonts/KaTeX_Caligraphic-Regular.woff2",
+    "vendor/fonts/KaTeX_Fraktur-Bold.woff2",
+    "vendor/fonts/KaTeX_Fraktur-Regular.woff2",
+    "vendor/fonts/KaTeX_Main-Bold.woff2",
+    "vendor/fonts/KaTeX_Main-BoldItalic.woff2",
+    "vendor/fonts/KaTeX_Main-Italic.woff2",
+    "vendor/fonts/KaTeX_Main-Regular.woff2",
+    "vendor/fonts/KaTeX_Math-BoldItalic.woff2",
+    "vendor/fonts/KaTeX_Math-Italic.woff2",
+    "vendor/fonts/KaTeX_SansSerif-Bold.woff2",
+    "vendor/fonts/KaTeX_SansSerif-Italic.woff2",
+    "vendor/fonts/KaTeX_SansSerif-Regular.woff2",
+    "vendor/fonts/KaTeX_Script-Regular.woff2",
+    "vendor/fonts/KaTeX_Size1-Regular.woff2",
+    "vendor/fonts/KaTeX_Size2-Regular.woff2",
+    "vendor/fonts/KaTeX_Size3-Regular.woff2",
+    "vendor/fonts/KaTeX_Size4-Regular.woff2",
+    "vendor/fonts/KaTeX_Typewriter-Regular.woff2"
+  ],
+  "files": [
+    {
+      "path": ".nojekyll",
+      "size": 0
+    },
+    {
+      "path": "app.js",
+      "size": 33641
+    },
+    {
+      "path": "data.js",
+      "size": 133710
+    },
+    {
+      "path": "index.html",
+      "size": 15938
+    },
+    {
+      "path": "manifest.webmanifest",
+      "size": 773
+    },
+    {
+      "path": "pwa.js",
+      "size": 2321
+    },
+    {
+      "path": "README.md",
+      "size": 1501
+    },
+    {
+      "path": "styles.css",
+      "size": 33125
+    },
+    {
+      "path": "sw.js",
+      "size": 2664
+    },
+    {
+      "path": "icons/apple-touch-icon.png",
+      "size": 7390
+    },
+    {
+      "path": "icons/icon-192.png",
+      "size": 7805
+    },
+    {
+      "path": "icons/icon-512.png",
+      "size": 23998
+    },
+    {
+      "path": "icons/icon-maskable.png",
+      "size": 23998
+    },
+    {
+      "path": "icons/icon.svg",
+      "size": 669
+    },
+    {
+      "path": "vendor/auto-render.min.js",
+      "size": 3486
+    },
+    {
+      "path": "vendor/KaTeX-LICENSE.txt",
+      "size": 1128
+    },
+    {
+      "path": "vendor/katex.min.css",
+      "size": 24793
+    },
+    {
+      "path": "vendor/katex.min.js",
+      "size": 273081
+    },
+    {
+      "path": "vendor/fonts/KaTeX_AMS-Regular.woff2",
+      "size": 28076
+    },
+    {
+      "path": "vendor/fonts/KaTeX_Caligraphic-Bold.woff2",
+      "size": 6912
+    },
+    {
+      "path": "vendor/fonts/KaTeX_Caligraphic-Regular.woff2",
+      "size": 6908
+    },
+    {
+      "path": "vendor/fonts/KaTeX_Fraktur-Bold.woff2",
+      "size": 11348
+    },
+    {
+      "path": "vendor/fonts/KaTeX_Fraktur-Regular.woff2",
+      "size": 11316
+    },
+    {
+      "path": "vendor/fonts/KaTeX_Main-Bold.woff2",
+      "size": 25324
+    },
+    {
+      "path": "vendor/fonts/KaTeX_Main-BoldItalic.woff2",
+      "size": 16780
+    },
+    {
+      "path": "vendor/fonts/KaTeX_Main-Italic.woff2",
+      "size": 16988
+    },
+    {
+      "path": "vendor/fonts/KaTeX_Main-Regular.woff2",
+      "size": 26272
+    },
+    {
+      "path": "vendor/fonts/KaTeX_Math-BoldItalic.woff2",
+      "size": 16400
+    },
+    {
+      "path": "vendor/fonts/KaTeX_Math-Italic.woff2",
+      "size": 16440
+    },
+    {
+      "path": "vendor/fonts/KaTeX_SansSerif-Bold.woff2",
+      "size": 12216
+    },
+    {
+      "path": "vendor/fonts/KaTeX_SansSerif-Italic.woff2",
+      "size": 12028
+    },
+    {
+      "path": "vendor/fonts/KaTeX_SansSerif-Regular.woff2",
+      "size": 10344
+    },
+    {
+      "path": "vendor/fonts/KaTeX_Script-Regular.woff2",
+      "size": 9644
+    },
+    {
+      "path": "vendor/fonts/KaTeX_Size1-Regular.woff2",
+      "size": 5468
+    },
+    {
+      "path": "vendor/fonts/KaTeX_Size2-Regular.woff2",
+      "size": 5208
+    },
+    {
+      "path": "vendor/fonts/KaTeX_Size3-Regular.woff2",
+      "size": 3624
+    },
+    {
+      "path": "vendor/fonts/KaTeX_Size4-Regular.woff2",
+      "size": 4928
+    },
+    {
+      "path": "vendor/fonts/KaTeX_Typewriter-Regular.woff2",
+      "size": 13568
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b111d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="知识星图">
+  <meta name="description" content="数学二与传热学天赋树，107个考点与静音动态板书。">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <title>知识星图 · 考研天赋树</title>
+  <link rel="stylesheet" href="vendor/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-accent="cyan">
+<div class="app-shell">
+  <header class="topbar">
+    <button id="menu-toggle" class="icon-btn mobile-menu" aria-label="打开章节导航" aria-expanded="false">☰</button>
+    <a class="brand" href="#" aria-label="知识星图首页">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17Z"/><path d="m12 25 8-14 8 14M15 21h10M20 11v-5M9 29l5-7M31 29l-5-7"/></svg></span>
+      <span><strong>知识星图</strong><small>KNOWLEDGE CONSTELLATION</small></span>
+    </a>
+    <div class="subject-switch" role="group" aria-label="选择科目">
+      <button data-subject="math" class="subject-button active" aria-pressed="true">数学二 <span>62</span></button>
+      <button data-subject="heat" class="subject-button" aria-pressed="false">传热学 <span>45</span></button>
+    </div>
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>
+      <input id="search" placeholder="搜索考点、公式、题型…" aria-label="搜索全部考点" aria-controls="search-results" aria-expanded="false" autocomplete="off">
+      <kbd>/</kbd>
+      <div id="search-results" class="search-results" role="listbox" aria-label="搜索结果" hidden></div>
+    </div>
+    <span class="offline-tag" id="offline-indicator"><i></i><span id="offline-label">网站版</span></span>
+    <button id="help-button" class="icon-btn" aria-label="使用说明与学习数据">?</button>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar" aria-label="章节导航">
+      <div class="journey">
+        <div class="eyebrow">YOUR LEARNING PATH</div>
+        <div class="journey-top"><h1>点亮你的<br>知识宇宙<span>_</span></h1><svg class="progress-ring" viewBox="0 0 70 70" aria-label="掌握进度"><circle class="track" cx="35" cy="35" r="29"/><circle id="progress-arc" cx="35" cy="35" r="29"/><text id="progress-percent" x="35" y="40" text-anchor="middle">0%</text></svg></div>
+        <div class="journey-numbers"><span><b id="mastered-count">0</b> / <span id="subject-count">62</span> 已掌握</span><strong id="xp-count">0 XP</strong></div>
+        <div class="xp-track"><div id="xp-bar"></div></div>
+        <div id="save-status" class="save-status" role="status">进度自动保存在本机</div>
+      </div>
+      <div class="sidebar-label"><span>章节导航</span><span id="chapter-total">09 CHAPTERS</span></div>
+      <nav id="chapter-list" class="chapter-list" aria-label="知识分支"></nav>
+      <div class="sidebar-footer">
+        <div class="target"><span>2028 考研计划</span><strong>华中农业 · 上海海洋</strong></div>
+        <button id="export-button" class="subtle-button">↗ 导出学习进度</button>
+      </div>
+    </aside>
+
+    <main class="graph-panel" aria-label="交互式知识天赋树">
+      <div class="graph-heading">
+        <div><div class="eyebrow" id="graph-subject">MATHEMATICS II</div><h2 id="graph-title">一元函数微分与中值定理</h2></div>
+        <button id="overview-button" class="outline-button" title="查看本科目全部知识分支"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg>全图</button>
+      </div>
+      <div id="map" class="map" tabindex="0" aria-label="知识图谱。拖动平移，滚轮缩放；使用下方按钮也可缩放。Tab键可选择可见考点。">
+        <svg id="graph-svg" class="graph-svg" xmlns="http://www.w3.org/2000/svg" aria-label="考点与建议前置关系">
+          <defs>
+            <pattern id="grid-small" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#263449" stroke-width=".5"/></pattern>
+            <pattern id="grid-large" width="140" height="140" patternUnits="userSpaceOnUse"><rect width="140" height="140" fill="url(#grid-small)"/><path d="M140 0H0V140" fill="none" stroke="#33435b" stroke-width=".7"/></pattern>
+            <radialGradient id="hub-fill"><stop offset="0" stop-color="#1e4251"/><stop offset="1" stop-color="#101f30"/></radialGradient>
+            <linearGradient id="selected-fill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#126b77"/><stop offset="1" stop-color="#16263c"/></linearGradient>
+          </defs>
+          <g id="world"><rect x="-250" y="-250" width="2700" height="2600" fill="url(#grid-large)" opacity=".6"/><g id="cross-edges"></g><g id="hubs"></g><g id="edges"></g><g id="nodes"></g></g>
+        </svg>
+        <div class="map-coordinates" aria-hidden="true"><span id="coordinate-readout">X 1030 · Y 340</span><i></i><span>NEURAL MAP / 2028</span></div>
+        <div class="map-hint"><span class="hint-dot"></span>拖动探索 · 滚轮缩放 · 点击节点学习</div>
+        <div class="map-tools" role="group" aria-label="图谱控制">
+          <button id="zoom-in" title="放大" aria-label="放大">+</button>
+          <button id="zoom-out" title="缩小" aria-label="缩小">−</button>
+          <button id="focus-button" title="聚焦当前章节" aria-label="聚焦当前章节"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></button>
+          <span id="zoom-label">100%</span>
+        </div>
+        <div id="node-tooltip" class="node-tooltip" hidden></div>
+        <div class="minimap" aria-label="全图缩略图"><svg id="minimap-svg" viewBox="0 0 2200 2050" aria-hidden="true"></svg><span>全图导航</span></div>
+      </div>
+      <footer class="graph-footer">
+        <div class="legend"><span><i class="unlearned"></i>待探索</span><span><i class="learning"></i>学习中</span><span><i class="mastered"></i>已掌握</span></div>
+        <label class="cross-toggle"><input id="cross-toggle" type="checkbox" checked>跨章关联</label>
+      </footer>
+    </main>
+
+    <aside class="detail-panel" aria-label="当前考点学习面板">
+      <div class="detail-content" id="detail-content">
+        <div class="node-meta"><span id="node-id" class="node-id">M15</span><span id="node-level" class="level-tag">A · 核心优先</span><span id="node-state" class="node-state">待探索</span></div>
+        <h2 id="node-title"></h2>
+        <p id="node-chapter" class="node-chapter"></p>
+        <div class="prereq-section"><span>建议先学</span><div id="prereq-list"></div></div>
+        <div class="detail-tabs" role="tablist" aria-label="考点内容">
+          <button id="tab-example" role="tab" aria-controls="panel-example" aria-selected="true" data-tab="example">经典题型</button>
+          <button id="tab-concept" role="tab" aria-controls="panel-concept" aria-selected="false" data-tab="concept" tabindex="-1">考点解析</button>
+          <button id="tab-lecture" role="tab" aria-controls="panel-lecture" aria-selected="false" data-tab="lecture" tabindex="-1">动态讲解<span class="tab-dot"></span></button>
+        </div>
+        <section id="panel-example" class="tab-panel" role="tabpanel" aria-labelledby="tab-example">
+          <div class="section-caption"><span>01 / CLASSIC PROBLEM</span><span>原创例题</span></div>
+          <div id="question" class="question math-content"></div>
+          <button id="show-solution" class="solution-button" aria-expanded="false" aria-controls="solution">查看完整解题思路 <span>↓</span></button>
+          <div id="solution" hidden><ol id="solution-steps" class="solution-steps"></ol><div class="answer-box"><span>结论</span><div id="answer" class="math-content"></div></div></div>
+          <div class="lecture-preview">
+            <div class="preview-art" aria-hidden="true"><svg viewBox="0 0 300 140"><path class="preview-line" d="M25 108H285M45 18V122M50 100Q120 110 156 55T260 27"/><circle cx="156" cy="55" r="5"/><path d="m140 45 29 12-29 14Z" class="preview-play"/></svg><span>逐步推演 / 无旁白</span></div>
+            <button id="start-lecture" class="primary-button"><span>▶</span> 播放动态板书 <small id="lesson-time"></small></button>
+          </div>
+        </section>
+        <section id="panel-concept" class="tab-panel" role="tabpanel" aria-labelledby="tab-concept" hidden>
+          <div class="concept-section"><div class="section-caption">01 / 核心概念</div><div id="concept-core" class="math-content"></div></div>
+          <div class="concept-section formula-box"><div class="section-caption">02 / 公式与条件</div><div id="concept-formula" class="math-content"></div></div>
+          <div class="concept-section"><div class="section-caption">03 / 解题入口</div><div id="concept-method" class="math-content"></div></div>
+        </section>
+        <section id="panel-lecture" class="tab-panel" role="tabpanel" aria-labelledby="tab-lecture" hidden>
+          <div class="section-caption"><span>02 / ANIMATED LESSON</span><span>静音 · 动态板书</span></div>
+          <div class="lesson-player" id="lesson-player">
+            <div class="player-top"><span id="player-lesson-id"></span><span id="player-phase">读题</span><button id="fullscreen-button" class="icon-btn" title="全屏板书" aria-label="全屏板书">⛶</button></div>
+            <div id="board" class="board" aria-live="off">
+              <div class="board-grid"></div><div id="board-kicker" class="board-kicker"></div>
+              <div id="board-text" class="board-text math-content"></div><div id="board-footnote" class="board-footnote"></div>
+              <div class="board-cursor" aria-hidden="true"></div>
+            </div>
+            <div class="player-progress"><input id="seek" type="range" min="0" max="1000" value="0" aria-label="讲解播放进度"></div>
+            <div class="player-controls">
+              <div class="transport"><button id="previous-step" title="上一步" aria-label="上一步">|◁</button><button id="play-button" class="play-button" aria-label="播放讲解">▶</button><button id="next-step" title="下一步" aria-label="下一步">▷|</button></div>
+              <span id="play-time">00:00 / 00:40</span>
+              <select id="play-speed" aria-label="播放速度"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+            </div>
+          </div>
+          <div id="lesson-chapters" class="lesson-chapters" aria-label="跳转讲解步骤"></div>
+          <p class="quiet-note">按阅读时长自动推进，可随时暂停。这里是可交互板书，不含真人讲师视频或旁白。</p>
+        </section>
+        <div class="pitfall-box"><span class="pitfall-icon">!</span><div><strong>这一点最容易错</strong><p id="pitfall" class="math-content"></p></div></div>
+        <div class="related-section"><div class="section-caption">继续探索</div><div id="next-nodes"></div></div>
+      </div>
+      <div class="detail-actions"><button id="learning-button" class="secondary-button">开始学习</button><button id="master-button" class="primary-button">✓ 标记掌握</button><p>自评标记 · 掌握后获得 10 XP</p></div>
+    </aside>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="help-dialog">
+  <div class="dialog-head"><div><div class="eyebrow">YOUR LOCAL WORKSPACE</div><h2>学习设置与数据</h2></div><button id="close-help" class="icon-btn" aria-label="关闭设置">×</button></div>
+  <div class="dialog-body">
+    <p class="intro-note">107个考点，107道原创例题，107段可控速动态板书。所有内容、公式和字体都在本地。</p>
+    <h3>在 iPad 上使用</h3>
+    <p>用 Safari 打开本站，点“分享 → 添加到主屏幕”。首次联网等待下方显示“离线资源已就绪”，以后可从主屏幕启动。</p>
+    <p id="pwa-status" role="status">正在检查离线资源…</p>
+    <div class="dialog-buttons"><button id="install-guide" class="primary-button">添加到主屏幕</button><button id="cache-update" class="secondary-button">检查网站更新</button></div>
+    <p class="quiet-note">浏览器可能清理缓存和本机进度。重要进度请导出备份；电脑和 iPad 的进度不自动同步。</p>
+    <h3>如何点亮天赋树</h3><p>点击节点查看题目；“开始学习”记录学习中，“标记掌握”是你的自评。连线表示建议的前置知识，不会阻止你跨章节学习。进度不上传，也不进行自动评分。</p>
+    <div class="help-grid"><div><kbd>拖拽</kbd><span>平移图谱</span></div><div><kbd>滚轮</kbd><span>围绕指针缩放</span></div><div><kbd>/</kbd><span>搜索全部科目</span></div><div><kbd>Esc</kbd><span>关闭弹层 / 退出全屏</span></div></div>
+    <h3>备份与恢复</h3><p>进度由浏览器保存在本机。无痕模式、清理数据或换设备可能丢失。建议定期导出JSON；导入会替换现有学习进度。</p>
+    <div class="dialog-buttons"><button id="export-dialog" class="primary-button">导出进度 JSON</button><button id="import-button" class="secondary-button">导入备份</button><input id="import-file" type="file" accept=".json,application/json" hidden></div>
+    <div id="import-review" class="import-review" hidden><p id="import-summary"></p><div class="dialog-buttons"><button id="confirm-import" class="primary-button">确认替换进度</button><button id="cancel-import" class="secondary-button">取消</button></div></div>
+    <h3>科目与范围</h3><p>按2028备考计划，参照已整理的2027资料，暂按华农与上海海洋085800能源动力匹配。最终范围以2028官方文件为准。A/B/C表示复习优先级，X表示需按院校核对，均不是实测考频。</p>
+    <p>例题用于呈现常见解题结构，为本软件原创练习，并非历年原题。动态讲解根据对应例题生成，无旁白、无背景音乐。公式的适用条件见“考点解析”。</p>
+    <h3>外观</h3><label class="settings-check"><input id="motion-toggle" type="checkbox"> 减少动画效果</label>
+    <h3>重置</h3><button id="reset-progress" class="danger-button">清空学习进度…</button>
+    <div id="reset-review" class="import-review" hidden><p>清空全部107个考点的学习标记，此操作不能撤销。建议先导出备份。</p><div class="dialog-buttons"><button id="confirm-reset" class="danger-button">确认清空</button><button id="cancel-reset" class="secondary-button">保留进度</button></div></div>
+    <p class="version-info">知识星图 v1.0 · 内容编号与图文手册一致 · 进度格式 v1</p>
+  </div>
+</dialog>
+<script src="vendor/katex.min.js"></script>
+<script src="vendor/auto-render.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="pwa.js"></script>
+</body>
+</html>
