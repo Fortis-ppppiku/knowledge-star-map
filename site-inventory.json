@@ -1,5 +1,5 @@
 {
-  "version": "b566d3395ad3f228",
+  "version": "55676c2239172b8e",
   "precache": [
     "./",
     "ai-generate.js",
@@ -111,7 +111,7 @@
     },
     {
       "path": "pwa.js",
-      "size": 2321
+      "size": 3018
     },
     {
       "path": "README.md",
@@ -119,7 +119,7 @@
     },
     {
       "path": "site-inventory.json",
-      "size": 6228
+      "size": 6229
     },
     {
       "path": "sources.html",
@@ -131,7 +131,7 @@
     },
     {
       "path": "study-pwa.js",
-      "size": 1023
+      "size": 2131
     },
     {
       "path": "study.css",
@@ -151,7 +151,7 @@
     },
     {
       "path": "sw.js",
-      "size": 2970
+      "size": 4659
     },
     {
       "path": "icons/apple-touch-icon.png",
