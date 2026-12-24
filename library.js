@@ -39,7 +39,7 @@ window.KSMLibrary=(()=>{
   if(!index)return data;
   for(const imported of index.nodes){
    let n=byId.get(imported.id);
-   if(n){const builtin=n.lesson;Object.assign(n,imported,{builtinLesson:builtin,mapLines:[imported.mapTitle.slice(0,7),imported.mapTitle.slice(7,14)].filter(Boolean)});}
+   if(n){const builtin=n.lesson,prerequisites=n.prerequisites;Object.assign(n,imported,{builtinLesson:builtin,prerequisites,mapLines:[imported.mapTitle.slice(0,7),imported.mapTitle.slice(7,14)].filter(Boolean)});}
    else{
     const hub=data.chapters.find(c=>c.id===imported.chapter);if(!hub)continue;
     n={...imported,mapLines:[imported.mapTitle.slice(0,7),imported.mapTitle.slice(7,14)].filter(Boolean),icon:data.nodes.length%6};

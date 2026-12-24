@@ -1,5 +1,5 @@
 {
-  "version": "fe6f3c56596f2b29",
+  "version": "fcc1ed88d04aaa80",
   "precache": [
     "./",
     "ai-generate.js",
@@ -87,7 +87,7 @@
     },
     {
       "path": "library.js",
-      "size": 5487
+      "size": 5531
     },
     {
       "path": "local-store.js",
