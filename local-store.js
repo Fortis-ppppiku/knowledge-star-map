@@ -121,7 +121,7 @@ window.KSMStore=(()=>{
   if(!files.length)throw new Error('请选择备份文件');
   const parts=[],attachmentJobs=[];let totalBytes=0;
   for(const file of files){
-   totalBytes+=file.size;if(totalBytes>768*1024*1024)throw new Error('本次导入超过768 MiB，请分批恢复');
+   totalBytes+=file.size;
    if(!file.name.toLowerCase().endsWith('.zip')){
     if(file.size>256*1024*1024)throw new Error('旧版JSON超过256 MiB，请先在原设备升级并导出分卷ZIP');
     const raw=JSON.parse(await file.text());if(raw.application!=='knowledge-study-hub'||raw.version!==1)throw new Error('不是支持的旧版备份');
@@ -142,6 +142,7 @@ window.KSMStore=(()=>{
   }else if(parts[0].part?.total>1)throw new Error('这是一份分卷，请一次选择同一套全部ZIP文件');
   parts.sort((a,b)=>a.part.index-b.part.index);
   const state={...parts[0].state,records:parts.flatMap(p=>p.state.records)};
+  if(state.records.length>5000)throw new Error('备份中的错题总数超过5000条');
   if(new Set(state.records.map(r=>r.id)).size!==state.records.length)throw new Error('备份存在重复错题');
   return{state,bytes:totalBytes,parts:parts.length,async materialize(){
    const replacements=new Map();

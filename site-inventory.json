@@ -1,5 +1,5 @@
 {
-  "version": "55676c2239172b8e",
+  "version": "fe6f3c56596f2b29",
   "precache": [
     "./",
     "ai-generate.js",
@@ -91,7 +91,7 @@
     },
     {
       "path": "local-store.js",
-      "size": 12040
+      "size": 12038
     },
     {
       "path": "manifest.webmanifest",
