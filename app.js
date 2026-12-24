@@ -1,5 +1,6 @@
 'use strict';
-(() => {
+(async () => {
+  await KSMLibrary.ready;KSMLibrary.apply(window.APP_DATA);
   const data=window.APP_DATA, $=id=>document.getElementById(id);
   const nodes=new Map(data.nodes.map(n=>[n.id,n])), chapters=new Map(data.chapters.map(c=>[c.id,c]));
   const NS='http://www.w3.org/2000/svg', STORAGE='knowledge-constellation-v1';
@@ -18,7 +19,7 @@
     if(!raw||typeof raw!=='object'||Array.isArray(raw))throw new Error('学习进度必须是对象');
     const result={};
     for(const [id,value] of Object.entries(raw)){
-      if(!nodes.has(id))throw new Error('包含未知考点编号：'+id.slice(0,20));
+      if(!nodes.has(id)&&!/^D_[MH]_[a-f0-9]{8}$/.test(id))throw new Error('包含未知考点编号：'+id.slice(0,20));
       if(![0,1,2].includes(value))throw new Error('考点状态必须是0、1或2');
       if(value)result[id]=value;
     }return result;
@@ -134,13 +135,15 @@
     if(!nodes.has(id))return;pausePlayer();
     const n=nodes.get(id),changedSubject=subject!==n.subject;selected=id;
     if(changedSubject){subject=n.subject;renderNavigation();buildGraph();}
+    $('open-node').href='node.html?node='+encodeURIComponent(n.id);
+    $('node-origin').textContent=n.origin==='user-doc'?'依据本机文档 · '+(n.needsReview?'待核对':'来源页已核对'):'仅内置示范 · 尚未关联本机文档';
     $('node-id').textContent=n.id;$('node-title').textContent=n.title;$('node-chapter').textContent=SUBJECTS[n.subject]+' / '+chapters.get(n.chapter).shortTitle;
     $('node-level').textContent=n.level+' · '+data.levelNames[n.level];$('node-level').style.color=n.level==='X'?'#b7a9e0':n.level==='B'?'#8facdb':'#ddb47a';
     const prereqs=$('prereq-list');prereqs.replaceChildren();
     if(!n.prerequisites.length){const t=document.createElement('span');t.className='prereq-empty';t.textContent='基础起点，可直接学习';prereqs.append(t);}
     else n.prerequisites.forEach(pid=>{const p=nodes.get(pid),b=document.createElement('button');b.className='prereq-chip';b.textContent=(nodeStatus(pid)===2?'✓ ':'')+p.mapTitle;b.title=pid+' · '+p.title;b.addEventListener('click',()=>selectNode(pid,{focus:true}));prereqs.append(b);});
     mathText($('question'),n.lesson.question);const steps=$('solution-steps');steps.replaceChildren();
-    n.lesson.steps.forEach(step=>{const li=document.createElement('li');mathText(li,step);steps.append(li);});
+    n.lesson.steps.forEach(step=>{const li=document.createElement('li');mathText(li,typeof step==='string'?step:step.text);steps.append(li);});
     mathText($('answer'),n.lesson.answer);mathText($('concept-core'),n.core);mathText($('concept-formula'),n.formula);mathText($('concept-method'),n.method);mathText($('pitfall'),n.pitfall);
     $('solution').hidden=true;$('show-solution').setAttribute('aria-expanded','false');$('show-solution').replaceChildren(document.createTextNode('查看完整解题思路 '));const arr=document.createElement('span');arr.textContent='↓';$('show-solution').append(arr);
     const host=$('next-nodes');host.replaceChildren();const successors=data.nodes.filter(o=>o.prerequisites.includes(id)).slice(0,4);
@@ -208,7 +211,7 @@
   function formatTime(ms){const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
   function buildPlayer(n){
     pausePlayer();player.time=0;player.index=-1;
-    const items=[{name:'读题',kicker:'READ THE PROBLEM',text:n.lesson.question},...n.lesson.steps.map((text,i)=>({name:'步骤 '+(i+1),kicker:'STEP '+String(i+1).padStart(2,'0'),text})),{name:'结论',kicker:'FINAL ANSWER',text:n.lesson.answer}];
+    const items=[{name:'读题',kicker:'READ THE PROBLEM',text:n.lesson.question},...n.lesson.steps.map((step,i)=>({name:'步骤 '+(i+1),kicker:typeof step==='object'?({condition:'适用条件',derive:'推导过程',conclude:'归纳结论'}[step.type]||'推导过程'):'STEP '+String(i+1).padStart(2,'0'),text:typeof step==='string'?step:step.text})),{name:'结论',kicker:'FINAL ANSWER',text:n.lesson.answer}];
     let time=0;player.slides=items.map(item=>{const d=duration(item.text),out={...item,start:time,duration:d};time+=d;return out;});player.total=time;
     $('lesson-time').textContent=formatTime(time);$('player-lesson-id').textContent=n.id+' / '+n.mapTitle;
     $('lesson-chapters').replaceChildren();
@@ -319,7 +322,9 @@
   $('motion-toggle').addEventListener('change',()=>{reduceMotion=$('motion-toggle').checked;document.body.classList.toggle('reduced-motion',reduceMotion);save();});
   const requestedNode=new URLSearchParams(location.search).get('node');
   if(nodes.has(requestedNode)){selected=requestedNode;subject=nodes.get(selected).subject;}
+  document.querySelector('.intro-note').textContent=data.nodes.length+'个考点 · '+data.nodes.filter(n=>n.docRefs?.length).length+'个已关联本机资料 · 分步文字讲解。原PDF不上传，来源索引仅保存在你导入的设备。';
+  document.querySelectorAll('[data-subject]').forEach(b=>{const count=b.querySelector('span');if(count)count.textContent=data.nodes.filter(n=>n.subject===b.dataset.subject).length;});
   renderNavigation();buildGraph();selectNode(selected);save();
-  window.APP_TEST={select:id=>selectNode(id,{focus:false}),snapshot:()=>({selected,subject,progress:{...progress},player:{index:player.index,time:player.time,total:player.total,playing:player.playing},view:{...view},tab:currentTab}),seek:time=>{player.time=clamp(time,0,player.total);renderPlayer();},pause:pausePlayer,data};
+  if(window.__KSM_QA__)window.APP_TEST={select:id=>selectNode(id,{focus:false}),snapshot:()=>({selected,subject,progress:{...progress},player:{index:player.index,time:player.time,total:player.total,playing:player.playing},view:{...view},tab:currentTab}),seek:time=>{player.time=clamp(time,0,player.total);renderPlayer();},pause:pausePlayer,data};
   document.documentElement.dataset.ready='true';
 })();

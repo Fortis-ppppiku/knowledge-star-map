@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="知识星图">
-  <meta name="description" content="数学二与传热学天赋树，107个考点与静音动态板书。">
+  <meta name="description" content="数学二与传热学天赋树，本机文档定位、分步文字讲解与错题复盘。">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
@@ -37,7 +37,7 @@
     <button id="help-button" class="icon-btn" aria-label="使用说明与学习数据">?</button>
   </header>
 
-  <nav class="study-launcher" aria-label="学习工作台"><span>学习工作台</span><a href="study.html?app=review">↻ 错题复盘</a><a href="study.html?app=english">◇ 英语记忆</a></nav>
+  <nav class="study-launcher" aria-label="学习工作台"><a href="sources.html">▦ 本机资料</a><span>学习工作台</span><a href="study.html?app=review">↻ 错题复盘</a><a href="study.html?app=english">◇ 英语记忆</a></nav>
   <div class="workspace">
     <aside class="sidebar" id="sidebar" aria-label="章节导航">
       <div class="journey">
@@ -91,21 +91,21 @@
       <div class="detail-content" id="detail-content">
         <div class="node-meta"><span id="node-id" class="node-id">M15</span><span id="node-level" class="level-tag">A · 核心优先</span><span id="node-state" class="node-state">待探索</span></div>
         <h2 id="node-title"></h2>
-        <p id="node-chapter" class="node-chapter"></p>
+        <p id="node-chapter" class="node-chapter"></p><p id="node-origin" class="node-source-label"></p><div class="node-route-links"><a id="open-node" href="node.html?node=M15">打开独立考点页 ↗</a><a href="sources.html">本机资料与章节</a></div>
         <div class="prereq-section"><span>建议先学</span><div id="prereq-list"></div></div>
         <div class="detail-tabs" role="tablist" aria-label="考点内容">
           <button id="tab-example" role="tab" aria-controls="panel-example" aria-selected="true" data-tab="example">经典题型</button>
           <button id="tab-concept" role="tab" aria-controls="panel-concept" aria-selected="false" data-tab="concept" tabindex="-1">考点解析</button>
-          <button id="tab-lecture" role="tab" aria-controls="panel-lecture" aria-selected="false" data-tab="lecture" tabindex="-1">动态讲解<span class="tab-dot"></span></button>
+          <button id="tab-lecture" role="tab" aria-controls="panel-lecture" aria-selected="false" data-tab="lecture" tabindex="-1">分步讲解<span class="tab-dot"></span></button>
         </div>
         <section id="panel-example" class="tab-panel" role="tabpanel" aria-labelledby="tab-example">
-          <div class="section-caption"><span>01 / CLASSIC PROBLEM</span><span>原创例题</span></div>
+          <div class="section-caption"><span>01 / CLASSIC PROBLEM</span><span>来源见定位页</span></div>
           <div id="question" class="question math-content"></div>
           <button id="show-solution" class="solution-button" aria-expanded="false" aria-controls="solution">查看完整解题思路 <span>↓</span></button>
           <div id="solution" hidden><ol id="solution-steps" class="solution-steps"></ol><div class="answer-box"><span>结论</span><div id="answer" class="math-content"></div></div></div>
           <div class="lecture-preview">
             <div class="preview-art" aria-hidden="true"><svg viewBox="0 0 300 140"><path class="preview-line" d="M25 108H285M45 18V122M50 100Q120 110 156 55T260 27"/><circle cx="156" cy="55" r="5"/><path d="m140 45 29 12-29 14Z" class="preview-play"/></svg><span>逐步推演 / 无旁白</span></div>
-            <button id="start-lecture" class="primary-button"><span>▶</span> 播放动态板书 <small id="lesson-time"></small></button>
+            <button id="start-lecture" class="primary-button"><span>▶</span> 播放分步文字讲解 <small id="lesson-time"></small></button>
           </div>
         </section>
         <section id="panel-concept" class="tab-panel" role="tabpanel" aria-labelledby="tab-concept" hidden>
@@ -114,9 +114,9 @@
           <div class="concept-section"><div class="section-caption">03 / 解题入口</div><div id="concept-method" class="math-content"></div></div>
         </section>
         <section id="panel-lecture" class="tab-panel" role="tabpanel" aria-labelledby="tab-lecture" hidden>
-          <div class="section-caption"><span>02 / ANIMATED LESSON</span><span>静音 · 动态板书</span></div>
+          <div class="section-caption"><span>02 / STEP BY STEP</span><span>可逐步阅读</span></div>
           <div class="lesson-player" id="lesson-player">
-            <div class="player-top"><span id="player-lesson-id"></span><span id="player-phase">读题</span><button id="fullscreen-button" class="icon-btn" title="全屏板书" aria-label="全屏板书">⛶</button></div>
+            <div class="player-top"><span id="player-lesson-id"></span><span id="player-phase">读题</span><button id="fullscreen-button" class="icon-btn" title="全屏讲解" aria-label="全屏讲解">⛶</button></div>
             <div id="board" class="board" aria-live="off">
               <div class="board-grid"></div><div id="board-kicker" class="board-kicker"></div>
               <div id="board-text" class="board-text math-content"></div><div id="board-footnote" class="board-footnote"></div>
@@ -130,7 +130,7 @@
             </div>
           </div>
           <div id="lesson-chapters" class="lesson-chapters" aria-label="跳转讲解步骤"></div>
-          <p class="quiet-note">按阅读时长自动推进，可随时暂停。这里是可交互板书，不含真人讲师视频或旁白。</p>
+          <p class="quiet-note">按阅读时长自动推进，可随时暂停。这里是分步文字讲解，不含真人讲师视频或旁白。</p>
         </section>
         <div class="pitfall-box"><span class="pitfall-icon">!</span><div><strong>这一点最容易错</strong><p id="pitfall" class="math-content"></p></div></div>
         <div class="related-section"><div class="section-caption">继续探索</div><div id="next-nodes"></div></div>
@@ -143,7 +143,7 @@
 <dialog id="help-dialog">
   <div class="dialog-head"><div><div class="eyebrow">YOUR LOCAL WORKSPACE</div><h2>学习设置与数据</h2></div><button id="close-help" class="icon-btn" aria-label="关闭设置">×</button></div>
   <div class="dialog-body">
-    <p class="intro-note">107个考点，107道原创例题，107段可控速动态板书。所有内容、公式和字体都在本地。</p>
+    <p class="intro-note">107个考点，107道原创例题，107段可控速分步文字讲解。所有内容、公式和字体都在本地。</p>
     <h3>在 iPad 上使用</h3>
     <p>用 Safari 打开本站，点“分享 → 添加到主屏幕”。首次联网等待下方显示“离线资源已就绪”，以后可从主屏幕启动。</p>
     <p id="pwa-status" role="status">正在检查离线资源…</p>
@@ -155,17 +155,17 @@
     <div class="dialog-buttons"><button id="export-dialog" class="primary-button">导出进度 JSON</button><button id="import-button" class="secondary-button">导入备份</button><input id="import-file" type="file" accept=".json,application/json" hidden></div>
     <div id="import-review" class="import-review" hidden><p id="import-summary"></p><div class="dialog-buttons"><button id="confirm-import" class="primary-button">确认替换进度</button><button id="cancel-import" class="secondary-button">取消</button></div></div>
     <h3>科目与范围</h3><p>按2028备考计划，参照已整理的2027资料，暂按华农与上海海洋085800能源动力匹配。最终范围以2028官方文件为准。A/B/C表示复习优先级，X表示需按院校核对，均不是实测考频。</p>
-    <p>例题用于呈现常见解题结构，为本软件原创练习，并非历年原题。动态讲解根据对应例题生成，无旁白、无背景音乐。公式的适用条件见“考点解析”。</p>
+    <p>内容按来源分别标注。未导入资料时显示内置原创示范；导入后的考点可在独立页查看文档名、章节、PDF物理页码与核对状态。原文档与索引不上传，不因教材目录缺口而自动补考点。公式的适用条件见“考点解析”。</p>
     <h3>外观</h3><label class="settings-check"><input id="motion-toggle" type="checkbox"> 减少动画效果</label>
     <h3>重置</h3><button id="reset-progress" class="danger-button">清空学习进度…</button>
-    <div id="reset-review" class="import-review" hidden><p>清空全部107个考点的学习标记，此操作不能撤销。建议先导出备份。</p><div class="dialog-buttons"><button id="confirm-reset" class="danger-button">确认清空</button><button id="cancel-reset" class="secondary-button">保留进度</button></div></div>
-    <p class="version-info">知识星图 v1.0 · 内容编号与图文手册一致 · 进度格式 v1</p>
+    <div id="reset-review" class="import-review" hidden><p>清空全部考点的学习标记，此操作不能撤销。建议先导出备份。</p><div class="dialog-buttons"><button id="confirm-reset" class="danger-button">确认清空</button><button id="cancel-reset" class="secondary-button">保留进度</button></div></div>
+    <p class="version-info">知识星图 v2.0 · 内容编号与图文手册一致 · 进度格式 v1</p>
   </div>
 </dialog>
 <script src="vendor/katex.min.js"></script>
 <script src="vendor/auto-render.min.js"></script>
 <script src="data.js"></script>
-<script src="app.js"></script>
+<script src="local-store.js"></script><script src="library.js"></script><script src="app.js"></script>
 <script src="pwa.js"></script>
 </body>
 </html>

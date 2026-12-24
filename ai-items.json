@@ -1,0 +1,393 @@
+{
+  "schema": "ksm-ai-seeds/1",
+  "items": [
+    {
+      "id": "ai-s-seed-01",
+      "type": "sentence",
+      "payload": {
+        "text": "Although a familiar word may seem easy to recognize when it appears in a textbook, students who try to explain its meaning without looking at the page often discover that recognition has hidden a gap in recall.",
+        "translation": "虽然一个熟悉的单词出现在教材中时似乎很容易认出，但不看书页就尝试解释其含义的学生常会发现，熟悉感掩盖了回忆中的缺口。",
+        "parts": [
+          {
+            "label": "让步状语从句",
+            "text": "Although a familiar word may seem easy to recognize when it appears in a textbook"
+          },
+          {
+            "label": "主句主干",
+            "text": "students often discover that recognition has hidden a gap in recall"
+          },
+          {
+            "label": "定语从句",
+            "text": "who try to explain its meaning without looking at the page"
+          }
+        ],
+        "tip": "先抓 students discover。who 从句限定学生，although 从句让步；discover 后的 that 引导宾语从句。"
+      },
+      "meta": {
+        "source": "ai",
+        "model": "本次AI辅助生成",
+        "generatedAt": "2026-12-24",
+        "difficulty": "B",
+        "topics": [
+          "学习与记忆"
+        ],
+        "preGenerated": true,
+        "disclaimer": "AI 生成 · 非真题 · 不代表考纲 · 可能有误"
+      }
+    },
+    {
+      "id": "ai-s-seed-02",
+      "type": "sentence",
+      "payload": {
+        "text": "The notes that students revise after comparing their first attempt with a worked solution can reveal not only what they misunderstood but also which decision they should change when a similar problem appears.",
+        "translation": "学生将第一次尝试与解答进行对比后修改的笔记，不仅能显示他们误解了什么，也能显示类似题目出现时应改变哪个判断。",
+        "parts": [
+          {
+            "label": "主句主干",
+            "text": "The notes can reveal not only what they misunderstood but also which decision they should change"
+          },
+          {
+            "label": "定语从句",
+            "text": "that students revise after comparing their first attempt with a worked solution"
+          },
+          {
+            "label": "并列宾语从句",
+            "text": "what they misunderstood / which decision they should change when a similar problem appears"
+          }
+        ],
+        "tip": "not only 与 but also 连接两个由疑问词引导的宾语从句，不是连接两个主句。"
+      },
+      "meta": {
+        "source": "ai",
+        "model": "本次AI辅助生成",
+        "generatedAt": "2026-12-24",
+        "difficulty": "B",
+        "topics": [
+          "学习与记忆"
+        ],
+        "preGenerated": true,
+        "disclaimer": "AI 生成 · 非真题 · 不代表考纲 · 可能有误"
+      }
+    },
+    {
+      "id": "ai-s-seed-03",
+      "type": "sentence",
+      "payload": {
+        "text": "A study room is useful not because it removes every possible distraction, which no public space can guarantee, but because its regular opening hours make a modest daily routine easier to maintain.",
+        "translation": "自习室有用，并非因为它消除了所有可能的干扰——任何公共空间都无法保证这一点——而是因为固定开放时间让适度的日常习惯更容易维持。",
+        "parts": [
+          {
+            "label": "主句主干",
+            "text": "A study room is useful"
+          },
+          {
+            "label": "原因对照",
+            "text": "not because it removes every possible distraction, but because its regular opening hours make a modest daily routine easier to maintain"
+          },
+          {
+            "label": "插入性定语从句",
+            "text": "which no public space can guarantee"
+          }
+        ],
+        "tip": "not because ... but because ... 对照两个原因。which 指向消除全部干扰这一整件事。"
+      },
+      "meta": {
+        "source": "ai",
+        "model": "本次AI辅助生成",
+        "generatedAt": "2026-12-24",
+        "difficulty": "B",
+        "topics": [
+          "学习与记忆"
+        ],
+        "preGenerated": true,
+        "disclaimer": "AI 生成 · 非真题 · 不代表考纲 · 可能有误"
+      }
+    },
+    {
+      "id": "ai-s-seed-04",
+      "type": "sentence",
+      "payload": {
+        "text": "Whether a new transport service benefits residents depends partly on how reliably it connects the places where they actually live with the destinations they need to reach, rather than on the number of stops advertised.",
+        "translation": "一项新交通服务是否使居民受益，部分取决于它能否可靠地连接实际居住地与所需目的地，而不是宣传的站点数量。",
+        "parts": [
+          {
+            "label": "主语从句",
+            "text": "Whether a new transport service benefits residents"
+          },
+          {
+            "label": "主句谓语",
+            "text": "depends partly on"
+          },
+          {
+            "label": "介词宾语从句",
+            "text": "how reliably it connects the places where they actually live with the destinations they need to reach"
+          },
+          {
+            "label": "对照部分",
+            "text": "rather than on the number of stops advertised"
+          }
+        ],
+        "tip": "whether 从句整体作主语。connect A with B 中，A、B 各自带有定语。"
+      },
+      "meta": {
+        "source": "ai",
+        "model": "本次AI辅助生成",
+        "generatedAt": "2026-12-24",
+        "difficulty": "B",
+        "topics": [
+          "学习与记忆"
+        ],
+        "preGenerated": true,
+        "disclaimer": "AI 生成 · 非真题 · 不代表考纲 · 可能有误"
+      }
+    },
+    {
+      "id": "ai-r-seed-01",
+      "type": "reading",
+      "payload": {
+        "title": "A Small Change to the Review Hour",
+        "tag": "学习方法与反馈",
+        "paragraphs": [
+          "At a neighborhood study club, the evening review hour used to begin with a volunteer reading a summary aloud. Several members said that the sessions felt productive, yet they sometimes struggled to explain the main ideas the following day. The organizer did not treat these comments as proof that summaries were useless. Instead, she asked whether the session gave members enough chances to find out what they could remember on their own.",
+          "For a month, members spent the first five minutes writing down an explanation of one idea with their books closed. They then compared their explanations with the summary and marked one point to check. The club kept the same room, schedule and reading materials. Members could choose which idea to revisit, and nobody received a public score.",
+          "At the end of the month, the organizer collected comments rather than declaring the method a success for everyone. Some members found the new routine uncomfortable at first. Others said it helped them ask more specific questions. Because participation varied and no separate comparison group had been used, the club decided to keep testing the routine before making stronger claims."
+        ],
+        "questions": [
+          {
+            "stem": "Why did the organizer change the start of the review hour?",
+            "options": [
+              "To remove all summaries from the club.",
+              "To give members a chance to test their own recall.",
+              "To reduce the opening hours of the room.",
+              "To rank the members by examination results."
+            ],
+            "answer": 1,
+            "evidence": [
+              0,
+              1
+            ],
+            "analysis": "第一段提出是否有独立回忆机会，第二段改为合书解释。没有取消全部总结、缩短开放时间或公开排名。"
+          },
+          {
+            "stem": "Which part of the club stayed the same?",
+            "options": [
+              "The first five minutes of each session.",
+              "The requirement to receive a score.",
+              "The room, schedule and reading materials.",
+              "The idea selected by every participant."
+            ],
+            "answer": 2,
+            "evidence": [
+              1
+            ],
+            "analysis": "第二段明确保持场地、时间和材料；开场活动发生变化，成员自行选概念，也没有公开评分。"
+          },
+          {
+            "stem": "What did some members report about the new routine?",
+            "options": [
+              "It helped them formulate more specific questions.",
+              "It made a comparison group unnecessary.",
+              "It removed every difficulty from studying.",
+              "It proved that summaries never helped."
+            ],
+            "answer": 0,
+            "evidence": [
+              2
+            ],
+            "analysis": "第三段反馈是问题更具体，不能据此推出对照组无用、全部困难消失或总结毫无帮助。"
+          },
+          {
+            "stem": "What is the most appropriate conclusion from the final paragraph?",
+            "options": [
+              "All members benefited equally.",
+              "The old routine was scientifically disproved.",
+              "A public score is essential to further testing.",
+              "The comments were promising but insufficient for strong claims."
+            ],
+            "answer": 3,
+            "evidence": [
+              2
+            ],
+            "analysis": "参与情况不一且无独立对照组，因此继续检验。结论应保持有限，不能把主观反馈当作普遍有效的证明。"
+          }
+        ]
+      },
+      "meta": {
+        "source": "ai",
+        "model": "本次AI辅助生成",
+        "generatedAt": "2026-12-24",
+        "difficulty": "B",
+        "topics": [
+          "学习与记忆"
+        ],
+        "preGenerated": true,
+        "disclaimer": "AI 生成 · 非真题 · 不代表考纲 · 可能有误"
+      }
+    },
+    {
+      "id": "ai-r-seed-02",
+      "type": "reading",
+      "payload": {
+        "title": "The Map Beside the Bus Stop",
+        "tag": "城市服务与信息",
+        "paragraphs": [
+          "When a small town introduced a new bus route, its first poster displayed every stop in bright colors. The design won praise at a council meeting, but visitors at the station still asked which bus would take them to the clinic. The route itself was operating as planned. The difficulty was that the poster described the network without answering the question many travelers brought to it.",
+          "A librarian and two transport workers prepared a second version. Beside the route map, they added three common destinations and showed where passengers should change buses. They also printed the service hours in larger type. The workers avoided promising that a bus would always arrive at an exact minute, because traffic could cause delays.",
+          "During the next two weeks, staff recorded the kinds of questions passengers asked. Requests for directions to the clinic became less common, although questions about weekend service remained. The team chose to revise that information next. They did not conclude that every passenger preferred the new map: the records covered only people who spoke to staff at one station. The project offered a practical lesson about checking whether information supports a real decision."
+        ],
+        "questions": [
+          {
+            "stem": "What was the main weakness of the first poster?",
+            "options": [
+              "It described a route that did not exist.",
+              "It used no colors at all.",
+              "It failed to answer a common practical question.",
+              "It promised free travel to the clinic."
+            ],
+            "answer": 2,
+            "evidence": [
+              0
+            ],
+            "analysis": "路线正常运行，海报也有颜色；问题在于未帮助常见的具体出行决策。免费乘车没有出现。"
+          },
+          {
+            "stem": "What did the second version add?",
+            "options": [
+              "An unconditional guarantee about arrival times.",
+              "Common destinations and transfer information.",
+              "A ban on questions at the station.",
+              "A replacement for the bus route."
+            ],
+            "answer": 1,
+            "evidence": [
+              1
+            ],
+            "analysis": "第二版增加常用目的地、换乘和放大的服务时间；明确没有承诺绝对准点。"
+          },
+          {
+            "stem": "Why did the team plan another revision?",
+            "options": [
+              "The bus stopped running during the test.",
+              "All passengers requested a different route.",
+              "Staff refused to answer questions.",
+              "Weekend service information still caused questions."
+            ],
+            "answer": 3,
+            "evidence": [
+              2
+            ],
+            "analysis": "第三段说周末服务相关问题仍存在，因此下一步修订该信息；没有停运、全体要求换路线或拒答。"
+          },
+          {
+            "stem": "Why did the team limit its conclusion?",
+            "options": [
+              "Its records represented only a limited set of passengers.",
+              "The staff recorded no passenger questions.",
+              "The council had prohibited evaluation.",
+              "The new map had not been displayed anywhere."
+            ],
+            "answer": 0,
+            "evidence": [
+              2
+            ],
+            "analysis": "数据只覆盖单个站点中主动询问工作人员的人，存在覆盖限制。其他选项均与原文不符。"
+          }
+        ]
+      },
+      "meta": {
+        "source": "ai",
+        "model": "本次AI辅助生成",
+        "generatedAt": "2026-12-24",
+        "difficulty": "B",
+        "topics": [
+          "学习与记忆"
+        ],
+        "preGenerated": true,
+        "disclaimer": "AI 生成 · 非真题 · 不代表考纲 · 可能有误"
+      }
+    },
+    {
+      "id": "ai-w-seed-01",
+      "type": "writing",
+      "payload": {
+        "kind": "应用文",
+        "title": "邀请同学参加词汇互测",
+        "prompt": "Write an email to a classmate inviting them to a short vocabulary review session. Explain how the session will work, suggest a time, and ask them to bring a few words they find difficult. Write about 100 words.",
+        "target": "about 100 words",
+        "checks": [
+          "是否说明邀请目的与时间？",
+          "是否具体说明先回忆再核对的活动？",
+          "是否提出携带易忘词的请求？",
+          "语气是否友好且不承诺一定记住？"
+        ],
+        "model": "Dear Alex,\n\nWould you like to join me for a short vocabulary review session in the library this Saturday at three? We could each bring ten words that we often forget. First, we would explain their meanings without looking at our notes. Then we could check the examples and discuss the points that caused difficulty. The session should take about half an hour, so it would fit around our other plans. Please bring a few sentences containing your words if you have them. Let me know whether the time works for you.\n\nBest wishes,\nLi Ming"
+      },
+      "meta": {
+        "source": "ai",
+        "model": "本次AI辅助生成",
+        "generatedAt": "2026-12-24",
+        "difficulty": "B",
+        "topics": [
+          "学习与记忆"
+        ],
+        "preGenerated": true,
+        "disclaimer": "AI 生成 · 非真题 · 不代表考纲 · 可能有误"
+      }
+    },
+    {
+      "id": "ai-w-seed-02",
+      "type": "writing",
+      "payload": {
+        "kind": "图表作文",
+        "title": "描述社区活动参与变化",
+        "prompt": "The chart shows the numbers of participants in three community activities in two years. Describe the main changes and suggest one possible explanation. Treat the figures as fictional practice data. Write about 150 words.",
+        "target": "about 150 words",
+        "checks": [
+          "是否交代两年、三项活动及单位？",
+          "是否准确概括上升与持平的项目？",
+          "是否用数据支持主要比较？",
+          "是否把可能解释与已知事实区分？",
+          "结尾是否与图表一致？"
+        ],
+        "chart": {
+          "unit": "people",
+          "labels": [
+            "Reading club",
+            "Walking group",
+            "Repair workshop"
+          ],
+          "series": [
+            {
+              "name": "Year 1",
+              "values": [
+                40,
+                65,
+                25
+              ]
+            },
+            {
+              "name": "Year 2",
+              "values": [
+                55,
+                65,
+                45
+              ]
+            }
+          ]
+        },
+        "model": "The chart compares participation in three community activities over two years. The walking group remained the most popular activity, attracting 65 people in each year. Participation in the reading club rose from 40 to 55, while the repair workshop grew from 25 to 45. Although the workshop still had fewer participants than the other activities, it recorded the largest increase in both absolute and relative terms.\n\nOne possible explanation is that practical workshops became easier for residents to attend. However, the chart provides no information about schedules, fees or publicity, so this explanation should be treated as a possibility rather than an established cause. Overall, participation expanded in two activities and remained stable in the third. Organizers could collect feedback from residents before deciding whether to add more sessions. These figures are fictional and are used only to practice accurate description and cautious interpretation."
+      },
+      "meta": {
+        "source": "ai",
+        "model": "本次AI辅助生成",
+        "generatedAt": "2026-12-24",
+        "difficulty": "B",
+        "topics": [
+          "学习与记忆"
+        ],
+        "preGenerated": true,
+        "disclaimer": "AI 生成 · 非真题 · 不代表考纲 · 可能有误"
+      }
+    }
+  ]
+}

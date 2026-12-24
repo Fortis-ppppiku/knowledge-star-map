@@ -1,0 +1,3 @@
+PDF.js 4.10.38
+Source: official pdfjs-dist npm package
+License: Apache-2.0

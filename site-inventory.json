@@ -1,13 +1,22 @@
 {
-  "version": "a78b976f49c42e6e",
+  "version": "b566d3395ad3f228",
   "precache": [
     "./",
+    "ai-generate.js",
+    "ai-items.json",
     "app.js",
     "data.js",
     "english-data.js",
     "index.html",
+    "library.js",
+    "local-store.js",
     "manifest.webmanifest",
+    "node.css",
+    "node.html",
+    "node.js",
     "pwa.js",
+    "sources.html",
+    "sources.js",
     "study-pwa.js",
     "study.css",
     "study.html",
@@ -22,6 +31,10 @@
     "vendor/KaTeX-LICENSE.txt",
     "vendor/katex.min.css",
     "vendor/katex.min.js",
+    "vendor/pdf.mjs",
+    "vendor/pdf.worker.mjs",
+    "vendor/PDFjs-LICENSE.txt",
+    "vendor/PDFjs-version.txt",
     "vendor/fonts/KaTeX_AMS-Regular.woff2",
     "vendor/fonts/KaTeX_Caligraphic-Bold.woff2",
     "vendor/fonts/KaTeX_Caligraphic-Regular.woff2",
@@ -49,8 +62,16 @@
       "size": 0
     },
     {
+      "path": "ai-generate.js",
+      "size": 15157
+    },
+    {
+      "path": "ai-items.json",
+      "size": 19039
+    },
+    {
       "path": "app.js",
-      "size": 34130
+      "size": 35129
     },
     {
       "path": "data.js",
@@ -62,11 +83,31 @@
     },
     {
       "path": "index.html",
-      "size": 16138
+      "size": 16573
+    },
+    {
+      "path": "library.js",
+      "size": 5487
+    },
+    {
+      "path": "local-store.js",
+      "size": 12040
     },
     {
       "path": "manifest.webmanifest",
-      "size": 965
+      "size": 1043
+    },
+    {
+      "path": "node.css",
+      "size": 4728
+    },
+    {
+      "path": "node.html",
+      "size": 1108
+    },
+    {
+      "path": "node.js",
+      "size": 9064
     },
     {
       "path": "pwa.js",
@@ -74,15 +115,23 @@
     },
     {
       "path": "README.md",
-      "size": 2622
+      "size": 3968
     },
     {
       "path": "site-inventory.json",
-      "size": 5041
+      "size": 6228
+    },
+    {
+      "path": "sources.html",
+      "size": 3539
+    },
+    {
+      "path": "sources.js",
+      "size": 7797
     },
     {
       "path": "study-pwa.js",
-      "size": 857
+      "size": 1023
     },
     {
       "path": "study.css",
@@ -90,19 +139,19 @@
     },
     {
       "path": "study.html",
-      "size": 7032
+      "size": 8507
     },
     {
       "path": "study.js",
-      "size": 58564
+      "size": 72449
     },
     {
       "path": "styles.css",
-      "size": 33785
+      "size": 34325
     },
     {
       "path": "sw.js",
-      "size": 2738
+      "size": 2970
     },
     {
       "path": "icons/apple-touch-icon.png",
@@ -139,6 +188,22 @@
     {
       "path": "vendor/katex.min.js",
       "size": 273081
+    },
+    {
+      "path": "vendor/pdf.mjs",
+      "size": 658371
+    },
+    {
+      "path": "vendor/pdf.worker.mjs",
+      "size": 2209730
+    },
+    {
+      "path": "vendor/PDFjs-LICENSE.txt",
+      "size": 10174
+    },
+    {
+      "path": "vendor/PDFjs-version.txt",
+      "size": 78
     },
     {
       "path": "vendor/fonts/KaTeX_AMS-Regular.woff2",

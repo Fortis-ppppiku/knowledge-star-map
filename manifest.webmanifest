@@ -2,7 +2,7 @@
   "id": "./",
   "name": "知识星图 · 考点、错题与英语",
   "short_name": "知识星图",
-  "description": "考研知识天赋树、个人错题复盘和英语词汇记忆工作台。",
+  "description": "知识天赋树、本机文档定位、错题复盘与英语记忆工作台。",
   "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",
@@ -37,6 +37,10 @@
     {
       "name": "英语记忆",
       "url": "study.html?app=english"
+    },
+    {
+      "name": "本机资料",
+      "url": "sources.html"
     }
   ]
 }
